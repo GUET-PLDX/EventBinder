@@ -24,8 +24,8 @@ constructor_args:
 required_hardware:
   - dr16
 depends:
-  - qdu-future/DR16
-  - qdu-future/CMD
+  - pldx/DR16
+  - pldx/CMD
 === END MANIFEST === */
 // clang-format on
 
