@@ -36,6 +36,7 @@ depends:
 #include "CMD.hpp"
 #include "DR16.hpp"
 #include "app_framework.hpp"
+#include "logger.hpp"
 
 /**
  * @brief 事件绑定模块
@@ -109,6 +110,11 @@ class EventBinder : public LibXR::Application {
       for (const auto& binding : group.bindings) {
         LibXR::Event* source_event = find_event(binding.source_module);
         LibXR::Event* target_event = find_event(binding.target_module);
+
+        if (source_event == nullptr) {
+          XR_LOG_WARN("EventBinder: source module not found: %s",
+                      binding.source_module);
+        }
 
         if (source_event && target_event) {
           target_event->Bind(*source_event,
