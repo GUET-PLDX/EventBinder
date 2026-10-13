@@ -3,29 +3,9 @@
 // clang-format off
 /* === MODULE MANIFEST V2 ===
 module_description: 事件绑定模块，支持通过构造函数参数配置事件绑定关系
-constructor_args:
-  - modules:
-    # List of modules involved in event binding
-    - name: "dr16"
-      module_ref: '@dr16'
-    - name: "cmd"
-      module_ref: '@cmd'
-  - event_binding_groups:
-    # CMD control mode switching
-    - bindings:
-      - source_module: "dr16"
-        source_event: DR16::SwitchPos::DR16_SW_R_POS_MID
-        target_module: "cmd"
-        target_event: CMD::Mode::CMD_OP_CTRL
-      - source_module: "dr16"
-        source_event: DR16::SwitchPos::DR16_SW_R_POS_BOT
-        target_module: "cmd"
-        target_event: CMD::Mode::CMD_OP_CTRL
-required_hardware:
-  - dr16
 depends:
-  - pldx/DR16
-  - pldx/CMD
+- id: GUET-PLDX/DR16
+- id: GUET-PLDX/CMD
 === END MANIFEST === */
 // clang-format on
 
@@ -35,14 +15,14 @@ depends:
 
 #include "CMD.hpp"
 #include "DR16.hpp"
-#include "app_framework.hpp"
+#include "libxr.hpp"
 #include "logger.hpp"
 
 /**
  * @brief 事件绑定模块
  * @details 按配置将源模块事件转发绑定到目标模块事件，实现跨模块事件映射。
  */
-class EventBinder : public LibXR::Application {
+class EventBinder {
  public:
   /**
    * @brief 单条事件绑定描述
@@ -86,17 +66,11 @@ class EventBinder : public LibXR::Application {
 
   /**
    * @brief 构造 EventBinder 并注册全部绑定关系
-   * @param hw 硬件容器
-   * @param app 应用管理器
    * @param modules 可绑定的模块事件列表
    * @param event_binding_groups 分组事件绑定配置
    */
-  EventBinder(LibXR::HardwareContainer& hw, LibXR::ApplicationManager& app,
-              std::initializer_list<ModuleInfo> modules,
+  EventBinder(std::initializer_list<ModuleInfo> modules,
               std::initializer_list<BindingGroup> event_binding_groups) {
-    UNUSED(hw);
-    UNUSED(app);
-
     auto find_event = [&](const char* name) -> LibXR::Event* {
       for (const auto& mod : modules) {
         if (strcmp(mod.name, name) == 0) {
@@ -134,7 +108,7 @@ class EventBinder : public LibXR::Application {
   /**
    * @brief 监控回调
    */
-  void OnMonitor() override {}
+  void OnMonitor() {}
 
  private:
 };
