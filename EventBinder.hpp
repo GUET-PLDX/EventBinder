@@ -4,8 +4,8 @@
 /* === MODULE MANIFEST V2 ===
 module_description: 事件绑定模块，支持通过构造函数参数配置事件绑定关系
 depends:
-- pldx/DR16@master
-- pldx/CMD@master
+- pldx/DR16@mc02-static
+- pldx/CMD@mc02-static
 === END MANIFEST === */
 // clang-format on
 
