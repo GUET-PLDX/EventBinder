@@ -54,11 +54,11 @@ class EventBinder {
     LibXR::Event* event_ptr;
     DR16* dr16_ptr;
 
-    constexpr ModuleInfo(const char* n, DR16& module)
+    ModuleInfo(const char* n, DR16& module)
         : name(n), event_ptr(&module.GetEvent()), dr16_ptr(&module) {}
 
     template <typename T>
-    constexpr ModuleInfo(const char* n, T& module)
+    ModuleInfo(const char* n, T& module)
         : name(n), event_ptr(&module.GetEvent()), dr16_ptr(nullptr) {}
     constexpr ModuleInfo(const char* n, LibXR::Event* e)
         : name(n), event_ptr(e), dr16_ptr(nullptr) {}
@@ -100,7 +100,7 @@ class EventBinder {
 
     for (const auto& mod : modules) {
       if (mod.dr16_ptr != nullptr) {
-        mod.dr16_ptr->SyncSwitchEvents();
+        mod.dr16_ptr->RequestSwitchSync();
       }
     }
   }
