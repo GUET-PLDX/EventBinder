@@ -3,9 +3,7 @@
 // clang-format off
 /* === MODULE MANIFEST V2 ===
 module_description: 事件绑定模块，支持通过构造函数参数配置事件绑定关系
-depends:
-- id: GUET-PLDX/DR16
-- id: GUET-PLDX/CMD
+depends: []
 === END MANIFEST === */
 // clang-format on
 
@@ -13,8 +11,6 @@ depends:
 #include <cstring>
 #include <initializer_list>
 
-#include "CMD.hpp"
-#include "DR16.hpp"
 #include "libxr.hpp"
 #include "logger.hpp"
 
@@ -28,9 +24,9 @@ class EventBinder {
    * @brief 单条事件绑定描述
    */
   struct EventBinding {
-    const char* source_module;  // 源模块名称 ("dr16", "cmd", "chassis")
+    const char* source_module;  // 源模块名称 ("et08a", "cmd", "chassis")
     uint32_t source_event;      // 源事件ID
-    const char* target_module;  // 目标模块名称 ("cmd", "chassis", "dr16")
+    const char* target_module;  // 目标模块名称 ("cmd", "chassis", "et08a")
     uint32_t target_event;      // 目标事件ID
 
     template <typename T1, typename T2>
@@ -52,16 +48,12 @@ class EventBinder {
   struct ModuleInfo {
     const char* name;
     LibXR::Event* event_ptr;
-    DR16* dr16_ptr;
-
-    ModuleInfo(const char* n, DR16& module)
-        : name(n), event_ptr(&module.GetEvent()), dr16_ptr(&module) {}
 
     template <typename T>
     ModuleInfo(const char* n, T& module)
-        : name(n), event_ptr(&module.GetEvent()), dr16_ptr(nullptr) {}
+        : name(n), event_ptr(&module.GetEvent()) {}
     constexpr ModuleInfo(const char* n, LibXR::Event* e)
-        : name(n), event_ptr(e), dr16_ptr(nullptr) {}
+        : name(n), event_ptr(e) {}
   };
 
   /**
@@ -95,12 +87,6 @@ class EventBinder {
                              static_cast<uint32_t>(binding.source_event),
                              static_cast<uint32_t>(binding.target_event));
         }
-      }
-    }
-
-    for (const auto& mod : modules) {
-      if (mod.dr16_ptr != nullptr) {
-        mod.dr16_ptr->RequestSwitchSync();
       }
     }
   }
